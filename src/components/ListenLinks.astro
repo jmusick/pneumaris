@@ -9,7 +9,7 @@ interface Link {
 }
 
 interface Props {
-	/** Album-level store links, in the order PRODUCT.md ranks them. */
+	/** Album-level store links: Spotify, Apple Music, then SoundCloud. */
 	album?: Album;
 	/** Or explicit links, already in priority order (e.g. artist profiles). */
 	links?: Link[];
@@ -26,7 +26,7 @@ interface Props {
 
 const { album, links: explicitLinks, name, label = "Listen on", quiet = false } = Astro.props;
 
-// Spotify and Apple Music are the destinations that count (PRODUCT.md), so the
+// Spotify and Apple Music are the destinations that count, so the
 // first verified one leads (filled, unless quiet); SoundCloud is always available.
 const links = (explicitLinks ?? [
 	{ label: "Spotify", href: album?.spotifyUrl, icon: "simple-icons:spotify" },
