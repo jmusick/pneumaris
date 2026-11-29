@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { albums, releaseSlug } from "../data/releases";
+import { albums, releaseCopy, releaseSlug } from "../data/releases";
 import ListenLinks from "../components/ListenLinks.astro";
 import { SITE_URL, SOCIAL_PROFILES } from "../config/site";
 
@@ -14,11 +14,11 @@ const firstRelease = albums[albums.length - 1];
 const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 const releaseCount = numberWords[albums.length] ?? String(albums.length);
 
-const pageTitle = "Reverie | Pneumaris";
-const pageDescription =
-	"Reverie, the new 18-track album from Pneumaris. Out now on Spotify, Apple Music, and SoundCloud.";
+const copy = releaseCopy(featured);
+const pageTitle = `${featured.title} | Pneumaris`;
+const pageDescription = `${featured.title}, the new ${copy.size}${copy.kind} from Pneumaris. Out now on ${copy.stores}.`;
 const canonicalUrl = `${SITE_URL}/`;
-const socialImageUrl = `${SITE_URL}/images/reverie-social.jpg`;
+const socialImageUrl = copy.socialImage ? `${SITE_URL}${copy.socialImage}` : undefined;
 const structuredData = {
 	"@context": "https://schema.org",
 	"@graph": [
@@ -48,7 +48,7 @@ const structuredData = {
 	description={pageDescription}
 	canonicalUrl={canonicalUrl}
 	socialImageUrl={socialImageUrl}
-	socialImageAlt="Reverie album artwork by Pneumaris"
+	socialImageAlt={copy.socialImageAlt}
 	structuredData={structuredData}
 	active="home"
 >
@@ -57,14 +57,14 @@ const structuredData = {
 	<section class="release-hero" aria-labelledby="release-title">
 		<div class="release-copy">
 			<h1 id="release-title">{featured.title}</h1>
-			<p class="release-intro">The new album from Pneumaris · Out now</p>
+			<p class="release-intro">The new {copy.kind} from Pneumaris · Out now</p>
 			<p class="release-description">{featured.summary}</p>
 			<div class="hero-actions"><ListenLinks album={featured} /></div>
 			<p class="release-explore"><a class="text-link" href={featuredUrl}>Explore all {featured.tracks.length} tracks</a></p>
 		</div>
 		<!-- Same destination as "Explore all tracks": kept for pointer and touch, out of the tab order and the accessibility tree. -->
 		<a class="release-art" href={featuredUrl} tabindex="-1" aria-hidden="true">
-			<img src={featured.artwork} width="1200" height="1200" alt="Reverie cover: a sleeping stone face, fractured with gold, beneath ruined arches and a star-filled sky" fetchpriority="high" decoding="async" />
+			<img src={featured.artwork} width="1200" height="1200" alt={copy.artworkAlt} fetchpriority="high" decoding="async" />
 		</a>
 	</section>
 

@@ -6,15 +6,17 @@ import ListenLinks from "../components/ListenLinks.astro";
 import { Icon } from "astro-icon/components";
 import { SITE_URL, socialProfile } from "../config/site";
 
-import { albums, releaseSlug } from "../data/releases";
+import { albums, releaseCopy, releaseSlug } from "../data/releases";
 
 // Artist profiles in the same order as the store links: Spotify and Apple Music lead.
 const followProfiles = (["spotify", "applemusic", "soundcloud"] as const).map(socialProfile);
 
+const newest = albums[0];
+const copy = releaseCopy(newest);
 const pageTitle = "Music | Pneumaris";
-const pageDescription = "Listen to Reverie, the new 18-track Pneumaris album, on Spotify, Apple Music, and SoundCloud. Explore the full discography and artwork for every track.";
+const pageDescription = `Listen to ${newest.title}, the new ${copy.size}Pneumaris ${copy.kind}, on ${copy.stores}. Explore the full discography and artwork for every track.`;
 const canonicalUrl = `${SITE_URL}/music/`;
-const socialImageUrl = `${SITE_URL}/images/reverie-social.jpg`;
+const socialImageUrl = copy.socialImage ? `${SITE_URL}${copy.socialImage}` : undefined;
 
 // Older releases with long track lists open on their first few tracks; the newest stays whole.
 const PREVIEW_TRACKS = 3;
@@ -56,7 +58,7 @@ const structuredData = {
 	description={pageDescription}
 	canonicalUrl={canonicalUrl}
 	socialImageUrl={socialImageUrl}
-	socialImageAlt="Reverie album artwork by Pneumaris"
+	socialImageAlt={copy.socialImageAlt}
 	structuredData={structuredData}
 	active="music"
 >

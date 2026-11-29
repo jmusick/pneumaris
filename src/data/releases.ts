@@ -15,6 +15,10 @@ export interface Album {
 	description: string;
 	summary?: string;
 	artwork: string;
+	/** Descriptive alt text for the cover; defaults to "{title} cover art". */
+	artworkAlt?: string;
+	/** Share image under /images/ for the pages that feature this release; defaults to the site image. */
+	socialImage?: string;
 	albumUrl: string;
 	spotifyUrl?: string;
 	appleMusicUrl?: string;
@@ -31,6 +35,8 @@ export const albums: Album[] = [
 		summary: "Reverie moves between the things that haunt us and the people who bring us back. Across eighteen songs, borrowed faces, stolen lullabies, impossible skies, and bargains made in desperation give way to records left spinning, hands finding each other in the dark, and a future worth wanting.",
 		description: "Reverie moves between the things that haunt us and the people who bring us back. Across eighteen songs, borrowed faces, stolen lullabies, impossible skies, and bargains made in desperation give way to records left spinning, hands finding each other in the dark, and a future worth wanting.\n\nPneumaris brings gothic and progressive metal into contact with industrial pop, coastal folk horror, tango, heavy grooves, and intimate piano-led songs. From The Bough Breaks to The Days I Haven't Had, the album follows the uneasy passage from being held by a dream to choosing to wake.",
 		artwork: "/images/reverie.webp",
+		artworkAlt: "Reverie cover: a sleeping stone face, fractured with gold, beneath ruined arches and a star-filled sky",
+		socialImage: "/images/reverie-social.jpg",
 		albumUrl: "https://soundcloud.com/pneumaris/sets/reverie",
 		spotifyUrl: "https://open.spotify.com/album/37iKuOVvClGS1LOI0m82Jd",
 		appleMusicUrl: "https://music.apple.com/us/album/reverie/6833349347",
@@ -469,6 +475,29 @@ export const albums: Album[] = [
 		],
 	},
 ];
+
+/**
+ * Promotional wording for a featured release, built from its data so the page
+ * metadata follows whichever release leads `albums`.
+ */
+export function releaseCopy(album: Album) {
+	// "Album" → "album", but "EP" stays "EP".
+	const kind = album.type === album.type.toUpperCase() ? album.type : album.type.toLowerCase();
+	// Same stores, in the same order, as ListenLinks.astro shows for the release.
+	const stores = [album.spotifyUrl && "Spotify", album.appleMusicUrl && "Apple Music", album.albumUrl && "SoundCloud"]
+		.filter((store): store is string => Boolean(store));
+	return {
+		kind,
+		// "18-track ", to go before `kind`; empty for a one-track single.
+		size: album.tracks.length > 1 ? `${album.tracks.length}-track ` : "",
+		// "Spotify, Apple Music, and SoundCloud" / "Spotify and SoundCloud" / "SoundCloud"
+		stores: stores.length > 2 ? `${stores.slice(0, -1).join(", ")}, and ${stores.at(-1)}` : stores.join(" and "),
+		artworkAlt: album.artworkAlt ?? `${album.title} cover art`,
+		// Without its own share image the page falls back to Layout's site image and alt text.
+		socialImage: album.socialImage,
+		socialImageAlt: album.socialImage ? `${album.title} ${kind} artwork by Pneumaris` : undefined,
+	};
+}
 
 /** URL fragment for a release on /music/. Safe for titles with punctuation ("Silk & Silence", "Half-Haunted"). */
 export function releaseSlug(title: string): string {

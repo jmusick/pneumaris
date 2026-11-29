@@ -47,7 +47,10 @@ contact form's Pages Function, `functions/api/contact.ts`. See
   `CookieConsent.astro` (see Analytics & consent below).
 - `src/layouts/Layout.astro` — shared page shell.
 - `src/data/releases.ts` — shared release and track metadata, artwork, and
-  streaming links; the first release is featured on the homepage. The music
+  streaming links; the first release is featured on the homepage. The
+  homepage and music page build their title, description, and share image
+  from it, so give a new release its `artworkAlt` and `socialImage` there
+  rather than editing page copy. The music
   page renders its own track lists, previewing older long releases until
   "Show all" is pressed. Track Play buttons control a shared
   SoundCloud widget through `TrackPlayer.astro` and `src/lib/track-player.ts`.
