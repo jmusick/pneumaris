@@ -21,6 +21,26 @@ const canonical = (await readFile(join(dist, 'index.html'), 'utf8')).match(/<lin
 assert.ok(canonical, 'The homepage must declare a canonical URL');
 const site = new URL(canonical).origin;
 
+const sitemapIndex = 'sitemap-index.xml';
+const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
+const sitemapDirectives = [...robots.matchAll(/^[ \t]*Sitemap:[ \t]*([^\r\n]*)/gim)];
+assert.deepEqual(
+  sitemapDirectives.map(([, url]) => url.trim()),
+  [`${site}/${sitemapIndex}`],
+  `robots.txt must point to ${site}/${sitemapIndex}`,
+);
+
+const sitemaps = (await readdir(dist)).filter((name) => /^sitemap-.*\.xml$/.test(name));
+assert.ok(sitemaps.includes(sitemapIndex), `The build must ship ${sitemapIndex}`);
+for (const name of sitemaps) {
+  const xml = await readFile(join(dist, name), 'utf8');
+  const locations = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)];
+  assert.ok(locations.length > 0, `${name} must contain at least one <loc> URL`);
+  for (const [, location] of locations) {
+    assert.equal(URL.parse(location)?.origin, site, `${name} URL ${location} must use origin ${site}`);
+  }
+}
+
 /** Every same-site URL the pages reference, checked against dist/ after the walk. */
 const links = [];
 const collectJsonLd = (value, page) => {
@@ -92,5 +112,5 @@ for (const { page, value } of links) {
 }
 
 console.log(
-  `Build checks passed for ${pages} pages: external scripts, valid JSON-LD, enforced CSP, ${checked} same-site links resolve.`,
+  `Build checks passed for ${pages} pages: external scripts, valid JSON-LD, enforced CSP, consistent sitemap URLs, ${checked} same-site links resolve.`,
 );

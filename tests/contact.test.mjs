@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { afterEach, beforeEach, test } from 'node:test';
 // Node strips the TypeScript types. The function's only runtime import is
 // src/lib/contact-rules.ts, which must keep explicit .ts import paths so Node can load it.
@@ -80,6 +81,19 @@ test('sends a valid message from the verified domain with the visitor as reply-t
   assert.match(mail.text, /Can you play <b>Friday<\/b>\?/);
   assert.match(mail.html, /Can you play &lt;b&gt;Friday&lt;\/b&gt;\?/);
   assert.doesNotMatch(mail.html, /<b>Friday/);
+});
+
+test('contact security headers match the static site policies', async () => {
+  const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
+  mockUpstream();
+  const response = await post(VALID);
+  assert.equal(response.status, 201);
+
+  for (const name of ['Strict-Transport-Security', 'Referrer-Policy']) {
+    const expected = headers.match(new RegExp(`^[ \\t]+${name}:[ \\t]*([^\\r\\n]+)`, 'im'))?.[1].trim();
+    assert.ok(expected, `public/_headers must define ${name}`);
+    assert.equal(response.headers.get(name), expected, `Contact response ${name} must match public/_headers`);
+  }
 });
 
 test('rejects blank, whitespace-only, malformed, and over-limit fields before any upstream call', async () => {
