@@ -5,6 +5,7 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
 	<span>© {currentYear} Pneumaris. All rights reserved.</span>
+	<span class="footer-credit">Site design by <a href="https://stonedragonmedia.com/" target="_blank" rel="noopener noreferrer">Stone Dragon Media, LLC</a></span>
 	<div class="footer-links">
 		<a href="/privacy-policy/">Privacy Policy</a>
 		{GA_MEASUREMENT_ID && (
@@ -13,8 +14,6 @@ const currentYear = new Date().getFullYear();
 				Cookie Choices
 			</button>
 		)}
-		<a href="/sitemap-index.xml">Sitemap</a>
 		<span class="footer-version">v{SITE_VERSION}</span>
 	</div>
-	<span class="footer-credit">Site design by <a href="https://stonedragonmedia.com/" target="_blank" rel="noopener noreferrer">Stone Dragon Media, LLC</a></span>
 </footer>

@@ -46,7 +46,7 @@ Official website for Pneumaris, built with Astro and deployed on Cloudflare Page
 	- X
 	- Instagram
 	- Facebook
-- Footer: Privacy Policy, Cookie Choices (reopens the consent banner), Sitemap, version badge (sourced from `src/config/site.ts`)
+- Footer: design credit, Privacy Policy, Cookie Choices (reopens the consent banner), and site version (sourced from `src/config/site.ts`)
 - Shared page layout via `src/layouts/Layout.astro` (meta tags, skip link, header/footer, cookie consent banner)
 - Google Analytics 4, opt-in only: `src/components/CookieConsent.astro` is the only thing that loads `gtag.js`, and only after a visitor accepts
 - Google Fonts loads independently of analytics consent; the banner and privacy

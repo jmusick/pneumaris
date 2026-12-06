@@ -280,16 +280,20 @@ li a:not([class]) {
 	margin: 5rem auto 0;
 	padding: 2rem var(--gutter);
 	border-top: 1px solid var(--line);
-	display: grid;
-	grid-template-columns: 1fr auto;
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 1.5rem;
+	justify-content: space-between;
+	gap: 0.25rem 1.5rem;
 	color: var(--ink-muted);
 	font-size: 1rem;
 	max-width: var(--content-width);
 }
 
 .site-footer a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	color: var(--ink-soft);
 	transition: color 180ms ease;
 }
@@ -300,9 +304,9 @@ li a:not([class]) {
 
 .footer-links {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 1.5rem;
-	color: var(--ink-soft);
+	gap: 0.25rem 1rem;
 }
 
 /* A button that has to sit inline with the footer's links and be
@@ -322,15 +326,18 @@ li a:not([class]) {
 	color: var(--gold);
 }
 
-.footer-credit {
-	grid-column: 1 / -1;
-	color: var(--ink-muted);
+.footer-credit a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--gold-dim);
 }
 
-.footer-credit a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
+@media (max-width: 64rem) {
+	.site-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
 }
 
 /* ── Responsive ──────────────────────────────── */
@@ -338,18 +345,6 @@ li a:not([class]) {
 @media (max-width: 1100px) {
 	body {
 		background-attachment: scroll;
-	}
-
-	.site-footer {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-	}
-
-	.footer-links {
-		justify-content: center;
-		flex-wrap: wrap;
 	}
 
 	.site-head-inner {
@@ -438,8 +433,6 @@ input, textarea { caret-color: var(--gold-bright); }
 .button-primary, .text-link { font-size: 1rem; }
 .button-primary:active { background: var(--gold); }
 .text-link:active { color: var(--gold-bright); }
-.footer-links { gap: 1rem; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 1100px) {
  .social-nav { flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; }
  .site-head-right { transition: none; }
