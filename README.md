@@ -18,8 +18,8 @@ Official website for Pneumaris, built with Astro and deployed on Cloudflare Page
 
 ## Current Version
 
-- App package version: 2.3.4
-- Site display version: 2.3.5
+- App package version: 2.4.0
+- Site display version: 2.4.0
 
 ## Site Features
 
