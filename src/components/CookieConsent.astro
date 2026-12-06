@@ -20,12 +20,10 @@ interface Props {
 const { measurementId } = Astro.props;
 ---
 
-<div
+<section
 	id="cookie-consent"
 	data-measurement-id={measurementId}
 	class="cookie-consent"
-	role="dialog"
-	aria-modal="false"
 	aria-labelledby="cc-title"
 	aria-describedby="cc-body"
 	hidden
@@ -34,10 +32,8 @@ const { measurementId } = Astro.props;
 		<div class="cc-text">
 			<p id="cc-title" class="cc-title">Analytics</p>
 			<p id="cc-body" class="cc-body">
-				This site would like to count visits with Google Analytics, which sets cookies.
-				Google Analytics loads only if you accept. Google Fonts loads independently
-				to display the site's typefaces. The site works the same either way.
-				See the <a href="/privacy-policy/">privacy policy</a>.
+				Google Analytics counts visits and sets cookies only if you accept. Google Fonts
+				loads either way to display the site's typefaces. See the <a href="/privacy-policy/">privacy policy</a>.
 			</p>
 		</div>
 		<div class="cc-actions">
@@ -45,7 +41,7 @@ const { measurementId } = Astro.props;
 			<button type="button" class="cc-btn cc-btn-primary" data-consent="granted">Accept</button>
 		</div>
 	</div>
-</div>
+</section>
 
 <script>
 	(function () {
@@ -165,16 +161,12 @@ const { measurementId } = Astro.props;
 
 <style>
 	.cookie-consent {
-		position: fixed;
-		z-index: 60;
-		left: 1rem;
-		right: 1rem;
-		bottom: 1rem;
+		width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+		margin: 0.75rem auto 0;
 		background: var(--surface-strong);
 		border: 1px solid var(--line);
 		border-radius: 0.5rem;
-		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-		padding: 1.2rem 1.5rem;
+		padding: 0.875rem clamp(1rem, 2vw, 1.5rem);
 	}
 
 	.cookie-consent[hidden] {
@@ -182,11 +174,9 @@ const { measurementId } = Astro.props;
 	}
 
 	.cc-inner {
-		max-width: 1100px;
-		margin: 0 auto;
 		display: flex;
 		align-items: center;
-		gap: 1.5rem;
+		gap: 0.75rem 1.5rem;
 		flex-wrap: wrap;
 	}
 
@@ -195,20 +185,13 @@ const { measurementId } = Astro.props;
 	}
 
 	.cc-title {
-		font-family: "Cinzel", serif;
-		font-size: 0.78rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
+		font-weight: 500;
 		color: var(--gold-bright);
-		margin: 0 0 0.35rem 0;
 	}
 
 	.cc-body {
-		font-family: "Raleway", sans-serif;
-		font-size: 0.88rem;
 		line-height: 1.55;
 		color: var(--ink-soft);
-		margin: 0;
 	}
 
 	.cc-actions {
@@ -218,12 +201,10 @@ const { measurementId } = Astro.props;
 	}
 
 	.cc-btn {
+		min-height: 44px;
 		border-radius: 0.35rem;
 		padding: 0.6rem 1.1rem;
-		font-family: "Cinzel", serif;
-		font-size: 0.72rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font: inherit;
 		cursor: pointer;
 		transition: background 180ms ease, border-color 180ms ease;
 	}

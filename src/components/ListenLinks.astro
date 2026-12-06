@@ -58,7 +58,7 @@ const groupName = name ?? (album ? `Listen to ${album.title}` : undefined);
 
 <style>
 	.listen-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; width: 100%; max-width: 32rem; }
-	.listen-label { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+	.listen-label { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.875rem; }
 	.listen-link { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0.75rem 0.5rem; border: 1px solid var(--line); border-radius: 2px; font-size: 1rem; font-weight: 500; white-space: nowrap; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
 	.listen-link svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
 	/* An odd count leaves no orphan: the lead link takes the full first row. */

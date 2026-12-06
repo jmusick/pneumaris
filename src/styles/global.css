@@ -255,6 +255,9 @@ li a:not([class]) {
 }
 
 .site-nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	font-family: "Cinzel", serif;
 	font-size: 0.85rem;
 	font-weight: 500;
@@ -322,6 +325,12 @@ li a:not([class]) {
 .footer-credit {
 	grid-column: 1 / -1;
 	color: var(--ink-muted);
+}
+
+.footer-credit a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 }
 
 /* ── Responsive ──────────────────────────────── */

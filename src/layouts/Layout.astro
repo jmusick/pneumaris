@@ -82,8 +82,8 @@ const showConsentBanner = GA_MEASUREMENT_ID !== null;
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
 		<SiteHeader active={active} />
+		{showConsentBanner && <CookieConsent measurementId={ANALYTICS_ID} />}
 		<slot />
 		<SiteFooter />
-		{showConsentBanner && <CookieConsent measurementId={ANALYTICS_ID} />}
 	</body>
 </html>

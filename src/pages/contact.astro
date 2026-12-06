@@ -38,7 +38,7 @@ const functionUnavailable = import.meta.env.DEV;
 			.content {
 				max-width: 680px;
 				margin: 0 auto;
-				padding: 3.5rem var(--gutter);
+				padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter);
 			}
 
 			.contact-intro {
@@ -85,7 +85,7 @@ const functionUnavailable = import.meta.env.DEV;
 				padding: 0.8rem 0.9rem;
 				color: var(--ink);
 				font: inherit;
-				transition: border-color 180ms ease, box-shadow 180ms ease;
+				transition: border-color 180ms ease;
 			}
 
 			.form-field textarea {
@@ -95,9 +95,7 @@ const functionUnavailable = import.meta.env.DEV;
 
 			.form-field input:focus,
 			.form-field textarea:focus {
-				outline: none;
 				border-color: var(--gold-bright);
-				box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 18%, transparent);
 			}
 
 			.form-field input[aria-invalid="true"],
@@ -119,6 +117,7 @@ const functionUnavailable = import.meta.env.DEV;
 
 			.contact-submit {
 				justify-self: start;
+				min-height: 44px;
 				background: var(--gold-hover);
 				border: 1px solid var(--gold-dim);
 				border-radius: 2px;
@@ -200,7 +199,7 @@ const functionUnavailable = import.meta.env.DEV;
 </style>
 
 		<main id="main">
-			<PageHeader title="Contact" description="Booking, press, collaborations, and conversation." />
+			<PageHeader title="Contact" compact />
 
 			<div class="content">
 				<p class="contact-intro">

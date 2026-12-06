@@ -1,12 +1,12 @@
 ---
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description?: string; compact?: boolean; }
+const { title, description, compact = false } = Astro.props;
 ---
 
-<div class="page-header">
+<div class:list={["page-header", compact && "page-header-compact"]}>
 	<div class="page-header-inner">
 		<h1>{title}</h1>
-		<p>{description}</p>
+		{description && <p>{description}</p>}
 	</div>
 </div>
 
@@ -19,4 +19,10 @@ const { title, description } = Astro.props;
 	.page-header-inner { max-width: var(--content-width); margin: auto; }
 	h1 { font-size: clamp(2.75rem, 6vw, 5rem); letter-spacing: 0.02em; line-height: 1.15; }
 	p { max-width: 52ch; margin-top: 1rem; font-size: 1rem; color: var(--ink-soft); }
+	.page-header-compact {
+		padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+		background: none;
+	}
+	.page-header-compact h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+	.page-header-compact p { margin-top: 0.5rem; }
 </style>

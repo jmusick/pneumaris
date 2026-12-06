@@ -5,7 +5,7 @@ import ListenLinks from "../components/ListenLinks.astro";
 import { SITE_URL, SOCIAL_PROFILES } from "../config/site";
 
 const featured = albums[0];
-const featuredUrl = `/music/#${releaseSlug(featured.title)}`;
+const featuredTracksUrl = `/music/#${releaseSlug(featured.title)}-track-list`;
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 // "July 12, 2026" → "July 2026"
 const releaseMonth = (date: string) => date.replace(/\s+\d{1,2},/, "");
@@ -60,10 +60,10 @@ const structuredData = {
 			<p class="release-intro">The new {copy.kind} from Pneumaris · Out now</p>
 			<p class="release-description">{featured.summary}</p>
 			<div class="hero-actions"><ListenLinks album={featured} /></div>
-			<p class="release-explore"><a class="text-link" href={featuredUrl}>Explore all {featured.tracks.length} tracks</a></p>
+			<p class="release-explore"><a class="text-link" href={featuredTracksUrl}>Explore all {featured.tracks.length} tracks</a></p>
 		</div>
 		<!-- Same destination as "Explore all tracks": kept for pointer and touch, out of the tab order and the accessibility tree. -->
-		<a class="release-art" href={featuredUrl} tabindex="-1" aria-hidden="true">
+		<a class="release-art" href={featuredTracksUrl} tabindex="-1" aria-hidden="true">
 			<img src={featured.artwork} width="1200" height="1200" alt={copy.artworkAlt} fetchpriority="high" decoding="async" />
 		</a>
 	</section>

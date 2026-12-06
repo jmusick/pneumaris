@@ -34,7 +34,7 @@ const wallpapers = [
 	.content {
 		max-width: var(--content-width);
 		margin: 0 auto;
-		padding: 3rem var(--gutter) 5rem;
+		padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 5rem;
 		display: grid;
 		gap: 3rem;
 	}
@@ -98,7 +98,7 @@ const wallpapers = [
 </style>
 
 <main id="main">
-	<PageHeader title="Extras" description="A little of the Pneumaris world to take with you." />
+	<PageHeader title="Extras" description="Free desktop wallpapers." compact />
 
 	<div class="content">
 		{wallpapers.map((wallpaper, index) => (

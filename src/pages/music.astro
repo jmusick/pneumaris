@@ -74,7 +74,7 @@ const structuredData = {
 			.albums-section {
 				max-width: var(--content-width);
 				margin: 0 auto;
-				padding: 3rem var(--gutter);
+				padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 3rem;
 				display: flex;
 				flex-direction: column;
 				gap: 4rem;
@@ -131,6 +131,11 @@ const structuredData = {
 				padding: 0 clamp(1.25rem, 3vw, 2.5rem) 1rem;
 			}
 
+			.track-list-title {
+				margin: 1.25rem 0 0.25rem;
+				font-size: clamp(1.15rem, 2vw, 1.5rem);
+			}
+
 			.track-list {
 				list-style: none;
 				margin: 0;
@@ -175,7 +180,7 @@ const structuredData = {
 			.release-index {
 				max-width: var(--content-width);
 				margin: 0 auto;
-				padding: 1.5rem calc(var(--gutter) + clamp(1.25rem, 3vw, 2.5rem)) 0;
+				padding: 0.75rem calc(var(--gutter) + clamp(1.25rem, 3vw, 2.5rem)) 0;
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
@@ -192,9 +197,6 @@ const structuredData = {
 			}
 			.release-index-label {
 				color: var(--ink-soft);
-				font-size: 0.75rem;
-				letter-spacing: 0.14em;
-				text-transform: uppercase;
 			}
 			.release-index a {
 				display: inline-flex;
@@ -207,21 +209,10 @@ const structuredData = {
 				transition: text-decoration-color 160ms ease, color 160ms ease;
 			}
 			.release-index a:hover { color: var(--gold-bright); text-decoration-color: var(--gold-bright); }
-			/* On phones the index is one swipeable line, so it never pushes the newest release down. */
 			@media (max-width: 600px) {
-				.release-index, .release-index ol { flex-wrap: nowrap; }
-				.release-index {
-					gap: 0 1.25rem;
-					padding: 1rem var(--gutter) 0.25rem;
-					overflow-x: auto;
-					overscroll-behavior-x: contain;
-					scrollbar-width: none;
-				}
-				.release-index::-webkit-scrollbar { display: none; }
-				.release-index ol { gap: 0 1.25rem; padding: 0.25rem var(--gutter) 0.25rem 0; }
-				.release-index li, .release-index-label { flex-shrink: 0; white-space: nowrap; }
-				.release-index a:focus-visible { outline-offset: 3px; }
-				.albums-section { padding-top: 2rem; }
+				.release-index { padding-inline: var(--gutter); }
+				.release-index-label { width: 100%; }
+				.release-index ol { gap: 0 1rem; }
 			}
 			@media (prefers-reduced-motion: reduce) {
 				.release-index a { transition: none; }
@@ -231,6 +222,9 @@ const structuredData = {
 			/* The title leaves for SoundCloud, so it reads as a link, not just as gold text. */
 			.track-title {
 				justify-self: start;
+				min-width: 44px;
+				min-height: 44px;
+				align-content: center;
 				color: var(--ink);
 				font-size: 1rem;
 				font-weight: 500;
@@ -269,7 +263,7 @@ const structuredData = {
 				.artwork-trigger:hover { outline: 1px solid var(--gold); outline-offset: 2px; }
 			}
 			@media (max-width: 600px) {
-				.track-row { grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 0.5rem 0.75rem; }
+				.track-row { grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 0 0.75rem; }
 				.track-number { display: none; }
 				.track-row .artwork-trigger { grid-column: 1; grid-row: 1 / 3; }
 				.track-title { grid-column: 2; align-self: end; }
@@ -404,7 +398,7 @@ const structuredData = {
 </style>
 
 		<main id="main">
-			<PageHeader title="Music" description="Albums, singles, and the worlds within them." />
+			<PageHeader title="Music" compact />
 
 			<nav class="release-index" aria-labelledby="release-index-label">
 				<p class="release-index-label" id="release-index-label">Releases</p>
@@ -418,8 +412,10 @@ const structuredData = {
 			<div class="albums-section">
 				{
 					albums.map((album, index) => {
+						const slug = releaseSlug(album.title);
+						const trackListTitleId = `${slug}-track-list`;
 						return (
-						<article class="album-card" id={releaseSlug(album.title)}>
+						<article class="album-card" id={slug}>
 							<div class="album-meta">
 								<button
 									type="button"
@@ -454,7 +450,8 @@ const structuredData = {
 							</div>
 
 							<div class="track-list-wrap">
-								<ol class="track-list" id={`${releaseSlug(album.title)}-tracks`} aria-label={`${album.title} tracks`}>
+								<h3 class="track-list-title" id={trackListTitleId} tabindex="-1">{album.title} tracks</h3>
+								<ol class="track-list" id={`${slug}-tracks`} aria-labelledby={trackListTitleId}>
 									{album.tracks.map((track, trackIndex) => (
 										<li class:list={["track-row", collapses(index, album.tracks.length) && trackIndex >= PREVIEW_TRACKS && "track-row-more"]}>
 											<span class="track-number" aria-hidden="true">{trackIndex + 1}</span>
@@ -481,7 +478,7 @@ const structuredData = {
 								{/* Without JavaScript every track stays listed and this toggle stays hidden. */}
 								{collapses(index, album.tracks.length) && (
 									<button type="button" class="track-more" data-track-toggle data-track-count={album.tracks.length}
-										aria-controls={`${releaseSlug(album.title)}-tracks`} aria-expanded="false" hidden>
+										aria-controls={`${slug}-tracks`} aria-expanded="false" hidden>
 										<span class="track-more-label">Show all {album.tracks.length} tracks</span>
 										<Icon name="lucide:chevron-down" aria-hidden="true" />
 									</button>

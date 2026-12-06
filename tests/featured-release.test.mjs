@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 // Node strips the TypeScript types; releases.ts has no runtime imports.
-import { albums } from '../src/data/releases.ts';
+import { albums, releaseSlug } from '../src/data/releases.ts';
 
 const read = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 const home = read('index.html');
@@ -29,6 +29,17 @@ test('the homepage hero image describes the featured release', () => {
   assert.ok(hero, 'the hero artwork is on the homepage');
   const alt = unescape(hero.match(/\salt="([^"]*)"/)[1]);
   assert.ok(alt.includes(featured.title), `hero alt "${alt}" names ${featured.title}`);
+});
+
+test('the homepage track link and cover lead to the featured track list', () => {
+  const id = `${releaseSlug(featured.title)}-track-list`;
+  const url = `/music/#${id}`;
+  const explore = home.match(/<a\b[^>]*>Explore all \d+ tracks<\/a>/)?.[0];
+  const artwork = home.match(/<a\b[^>]*class="release-art"[^>]*>/)?.[0];
+  assert.match(explore ?? '', new RegExp(`href="${url}"`));
+  assert.match(artwork ?? '', new RegExp(`href="${url}"`));
+  assert.match(music, new RegExp(`<h3[^>]*id="${id}"[^>]*tabindex="-1"`));
+  assert.match(music, new RegExp(`<ol[^>]*aria-labelledby="${id}"`));
 });
 
 test('the music page description names the newest release', () => {
