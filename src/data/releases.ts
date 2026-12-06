@@ -8,7 +8,6 @@ interface AlbumTrack {
 export interface Album {
 	title: string;
 	type: string;
-	year: string;
 	releaseDate: string;
 	/** Release date on Spotify and Apple Music. */
 	streamingReleaseDate?: string;
@@ -29,7 +28,6 @@ export const albums: Album[] = [
 	{
 		title: "Reverie",
 		type: "Album",
-		year: "2026",
 		releaseDate: "November 8, 2026",
 		streamingReleaseDate: "November 13, 2026",
 		summary: "Reverie moves between the things that haunt us and the people who bring us back. Across eighteen songs, borrowed faces, stolen lullabies, impossible skies, and bargains made in desperation give way to records left spinning, hands finding each other in the dark, and a future worth wanting.",
@@ -154,7 +152,6 @@ export const albums: Album[] = [
 	{
 		title: "Anathema",
 		type: "Album",
-		year: "2026",
 		releaseDate: "July 12, 2026",
 		summary: "Exile, obsession, survival, devotion. Thirteen songs through ruined battalions, drowned horizons, and the things that remain when certainty begins to collapse.",
 		description:
@@ -247,7 +244,6 @@ export const albums: Album[] = [
 	{
 		title: "Eidolon",
 		type: "Album",
-		year: "2026",
 		releaseDate: "May 23, 2026",
 		description:
 			"Eidolon is a haunted transmission from the self that survived and the self that didn't. Across 13 tracks, Pneumaris pulls progressive metal, dark cinematic pop, industrial textures, blues-soaked guitar, piano balladry, bowed-string atmosphere, and experimental rhythmic detours into one shadowed body. Moving through identity, obsession, memory, devotion, artificial creation, and the strange rituals we build to stay intact, the album is dark, melodic, intimate, and massive in turns, an album about echoes: the voices we follow, the ghosts we become, and the shape left behind when something inside us changes.",
@@ -339,7 +335,6 @@ export const albums: Album[] = [
 	{
 		title: "The Black Wake",
 		type: "Single",
-		year: "2026",
 		releaseDate: "May 16, 2026",
 		description:
 			"The Black Wake is a two-track single from Pneumaris, pairing a gothic progressive metal sea shanty with a haunted ragtime instrumental. The release drifts through cosmic horror, maritime dread, and the strange beauty found beneath dark water.",
@@ -365,7 +360,6 @@ export const albums: Album[] = [
 	{
 		title: "Pleroma",
 		type: "Album",
-		year: "2026",
 		releaseDate: "May 8, 2026",
 		description:
 			"Pleroma drifts between devotion and collapse, a full-length descent through cosmic longing, fractured identity, ritualistic heaviness, and the quiet violence of becoming. Built from progressive metal, dark pop, ambient horror, and cinematic atmosphere, these songs move through eclipsed cathedrals, black oceans, sacred machinery, and the things we carry just to remain human.",
@@ -445,7 +439,6 @@ export const albums: Album[] = [
 	{
 		title: "The Shape",
 		type: "EP",
-		year: "2026",
 		releaseDate: "May 1, 2026",
 		description:
 			"The Shape is a three-song demo from Pneumaris, blending progressive metal, dark pop, and industrial atmosphere into a moody first glimpse of the project's sound. Heavy, melodic, and emotionally charged, the songs move through shadowy textures, shifting rhythms, and haunting hooks with a gothic edge.",

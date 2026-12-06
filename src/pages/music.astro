@@ -25,7 +25,12 @@ const collapses = (index: number, trackCount: number) => index > 0 && trackCount
 const fullArtwork = (src: string) => src.replace(/-t500x500\.jpg$/, "-original.jpg");
 const trackThumbnail = (src: string) => src.replace(/-t500x500\.jpg$/, "-t200x200.jpg");
 
-const isoDate = (date: string) => new Date(date).toISOString().slice(0, 10);
+const isoDate = (date: string) => {
+	const localDate = new Date(date);
+	const month = String(localDate.getMonth() + 1).padStart(2, "0");
+	const day = String(localDate.getDate()).padStart(2, "0");
+	return `${localDate.getFullYear()}-${month}-${day}`;
+};
 
 const toIsoDuration =(duration: string) => {
 	const [minutes, seconds] = duration.split(":").map(Number);
@@ -432,7 +437,7 @@ const structuredData = {
 									<h2>{album.title}</h2>
 									<div class="album-detail-line">
 										<span>{album.type}</span>
-										<span>{album.year}</span>
+										<span>{new Date(album.releaseDate).getFullYear()}</span>
 										<span>{album.tracks.length} Tracks</span>
 										{!album.streamingReleaseDate && <span>Released {album.releaseDate}</span>}
 									</div>
