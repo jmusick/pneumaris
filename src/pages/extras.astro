@@ -2,22 +2,23 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { SITE_URL } from "../config/site";
+import { wallpaperSizes } from "../data/wallpaper-sizes.mjs";
 
 const pageTitle = "Extras | Pneumaris";
-const pageDescription = "Free downloads for Pneumaris fans: two desktop wallpapers in 3440 x 1440.";
+const pageDescription = "Download two free Pneumaris desktop wallpapers in Full HD, QHD, 16:10, ultrawide, and 4K.";
 const canonicalUrl = `${SITE_URL}/extras/`;
 const wallpapers = [
 	{
 		title: "Eclipsed skyline",
 		preview: "/images/wallpaper-preview.webp",
 		alt: "A robed figure facing an eclipsed moon over a gothic spire skyline, with the Pneumaris wordmark",
-		filename: "pneumaris-wallpaper-3440x1440.png",
+		filenamePrefix: "pneumaris-wallpaper",
 	},
 	{
 		title: "Moonlit observatory",
 		preview: "/images/wallpaper-2-preview.webp",
 		alt: "A golden armillary sphere inside a ruined gothic observatory above a dark sea, with a crescent moon and the Pneumaris wordmark",
-		filename: "pneumaris-wallpaper-2-3440x1440.png",
+		filenamePrefix: "pneumaris-wallpaper-2",
 	},
 ];
 ---
@@ -54,36 +55,38 @@ const wallpapers = [
 
 	.freebie-info {
 		padding: 1.6rem clamp(1.1rem, 3vw, 2rem) 2rem;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1.2rem;
 	}
 
 	.freebie-info h2 {
 		font-size: 1.4rem;
-		margin-bottom: 0.35rem;
+		margin-bottom: 1rem;
 	}
 
-	.freebie-meta {
+	.download-options {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+		gap: 0.6rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.download-size {
 		color: var(--ink-soft);
-		font-size: 1rem;
+		font-size: 0.875rem;
 	}
 
 	.download-button {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.75rem 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.55rem 0.75rem;
 		border: 1px solid var(--gold-dim);
 		border-radius: 2px;
 		min-height: 44px;
 		color: var(--ink);
 		text-decoration: none;
 		font-size: 1rem;
-		letter-spacing: 0.03em;
-		white-space: nowrap;
 		transition: background-color 0.2s ease, border-color 0.2s ease;
 	}
 
@@ -98,7 +101,7 @@ const wallpapers = [
 </style>
 
 <main id="main">
-	<PageHeader title="Extras" description="Free desktop wallpapers." compact />
+	<PageHeader title="Extras" description="Free desktop wallpapers. Select a size to download." compact />
 
 	<div class="content">
 		{wallpapers.map((wallpaper, index) => (
@@ -106,12 +109,21 @@ const wallpapers = [
 				<img src={wallpaper.preview} width="1280" height="536" alt={wallpaper.alt}
 					loading={index === 0 ? "eager" : "lazy"} decoding="async" />
 				<div class="freebie-info">
-					<div>
-						<h2 id={`wallpaper-${index + 1}`}>{wallpaper.title}</h2>
-						<p class="freebie-meta">3440 &times; 1440 PNG</p>
-					</div>
-					<a class="download-button" href={`/downloads/${wallpaper.filename}`}
-						download={wallpaper.filename} aria-label={`Download ${wallpaper.title} wallpaper`}>Download PNG</a>
+				<h2 id={`wallpaper-${index + 1}`}>{wallpaper.title}</h2>
+				<ul class="download-options" role="list">
+					{wallpaperSizes.map(({ label, width, height, format }) => {
+						const filename = `${wallpaper.filenamePrefix}-${width}x${height}.${format}`;
+						return (
+							<li>
+								<a class="download-button" href={`/downloads/${filename}`} download={filename}
+									aria-label={`Download ${wallpaper.title}, ${label}, ${width} × ${height} ${format.toUpperCase()}`}>
+									<span>{label}</span>
+									<span class="download-size">{width} &times; {height} · {format.toUpperCase()}</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
 				</div>
 			</article>
 		))}

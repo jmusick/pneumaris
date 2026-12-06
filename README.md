@@ -19,7 +19,7 @@ Official website for Pneumaris, built with Astro and deployed on Cloudflare Page
 ## Current Version
 
 - App package version: 2.3.4
-- Site display version: 2.3.4
+- Site display version: 2.3.5
 
 ## Site Features
 
@@ -34,7 +34,7 @@ Official website for Pneumaris, built with Astro and deployed on Cloudflare Page
 	- Home (`/`)
 	- Music (`/music/`) with album cards, descriptions, custom track lists, and album/track artwork lightbox previews
 	- About (`/about/`)
-	- Extras (`/extras/`) with two free 3440 x 1440 desktop wallpaper downloads
+	- Extras (`/extras/`) with two free desktop wallpapers, each in Full HD, QHD, 16:10, ultrawide, and 4K
 	- Contact (`/contact/`) with Turnstile and Cloudflare Email Sending
 	- Privacy Policy (`/privacy-policy/`)
 - Social links in header:

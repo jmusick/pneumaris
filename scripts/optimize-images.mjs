@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { wallpaperSizes } from "../src/data/wallpaper-sizes.mjs";
 
 // Source masters live in assets-src/ (not deployed). Optimized derivatives are
 // written to public/ and are what the site actually references: display and
@@ -10,6 +11,33 @@ const src = (name) => path("assets-src", name);
 const pub = (name) => path("public", name);
 const image = (name) => path("public/images", name);
 const download = (name) => path("public/downloads", name);
+
+async function makeStandardWallpaper(input, filename, { width, height }) {
+	// The ultrawide art has important details near both sides. Keep the full
+	// width and fade mirrored sky and water into the new top and bottom edges.
+	const { data, info } = await sharp(input).resize(width).toBuffer({ resolveWithObject: true });
+	const top = Math.floor((height - info.height) / 2);
+	const bottom = height - info.height - top;
+	const fade = Buffer.from(`
+		<svg width="${width}" height="${height}">
+			<defs>
+				<linearGradient id="edge" x2="0%" y2="100%">
+					<stop stop-color="#090910" stop-opacity="0"/>
+					<stop offset="0.45" stop-color="#090910" stop-opacity="0.72"/>
+					<stop offset="1" stop-color="#090910"/>
+				</linearGradient>
+			</defs>
+			<rect width="${width}" height="${top}" fill="url(#edge)"
+				transform="translate(0 ${top}) scale(1 -1)"/>
+			<rect y="${height - bottom}" width="${width}" height="${bottom}" fill="url(#edge)"/>
+		</svg>`);
+
+	await sharp(data)
+		.extend({ top, bottom, left: 0, right: 0, extendWith: "mirror" })
+		.composite([{ input: fade }])
+		.jpeg({ quality: 95, chromaSubsampling: "4:4:4", mozjpeg: true })
+		.toFile(download(filename));
+}
 
 async function run() {
 	// Wordmark companion for the larger homepage introduction.
@@ -60,16 +88,17 @@ async function run() {
 		.toFile(pub("apple-touch-icon.png"));
 
 	// The first wallpaper download is its own master: it is already 3440 x 1440,
-	// and a sharp re-encode is larger than its existing PNG compression. Only the
-	// Extras preview is generated from it.
-	await sharp(download("pneumaris-wallpaper-3440x1440.png"))
+	// and a sharp re-encode is larger than its existing PNG compression.
+	const firstWallpaper = download("pneumaris-wallpaper-3440x1440.png");
+	const secondWallpaper = src("wallpaper-2.png");
+	await sharp(firstWallpaper)
 		.resize({ width: 1280, withoutEnlargement: true })
 		.webp({ quality: 80 })
 		.toFile(image("wallpaper-preview.webp"));
 
 	// Preserve the original upscaled master; deliver a matching ultrawide wallpaper.
 	// The centered crop trims a small amount vertically without stretching the art.
-	await sharp(src("wallpaper-2.png"))
+	await sharp(secondWallpaper)
 		.resize({ width: 3440, height: 1440, fit: "cover", position: "centre" })
 		.png({ compressionLevel: 9 })
 		.toFile(download("pneumaris-wallpaper-2-3440x1440.png"));
@@ -77,6 +106,12 @@ async function run() {
 		.resize({ width: 1280 })
 		.webp({ quality: 80 })
 		.toFile(image("wallpaper-2-preview.webp"));
+
+	for (const size of wallpaperSizes.filter(({ format }) => format === "jpg")) {
+		const suffix = `${size.width}x${size.height}.${size.format}`;
+		await makeStandardWallpaper(firstWallpaper, `pneumaris-wallpaper-${suffix}`, size);
+		await makeStandardWallpaper(secondWallpaper, `pneumaris-wallpaper-2-${suffix}`, size);
+	}
 
 	console.log("done");
 }
